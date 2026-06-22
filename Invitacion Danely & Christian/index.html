@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danely & Christian | 02.08.26</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .envelope {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(#8b5a2b, #c9a66b);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(transparent, rgba(255,255,255,0.4), transparent);
+      transform: rotate(-8deg);
+      z-index: 1;
+    }
+    .envelope-content {
+      width: 320px;
+      padding: 60px 40px;
+      background: #f8f1e3;
+      border: 18px solid #003087;
+      border-radius: 8px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+      text-align: center;
+      z-index: 2;
+      transition: all 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      color: #003087;
+      margin-bottom: 8px;
+    }
+    .stamp {
+      font-size: 65px;
+      margin: 15px 0 20px;
+    }
+    .tap-text {
+      font-size: 18px;
+      color: #444;
+      margin-top: 20px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    .envelope.open .envelope-content {
+      transform: scale(0.5) rotate(-15deg) translateY(-150px);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sobre -->
+  <div class="envelope" id="envelope">
+    <div class="envelope-content">
+      <div class="stamp">💌</div>
+      <h2>Danely & Christian</h2>
+      <p style="font-size: 20px; color: #444;">02 de Agosto del 2026</p>
+      <p class="tap-text">Toca para abrir la invitación</p>
+    </div>
+  </div>
+
+  <!-- Invitación -->
+  <div class="invitation" id="invitation" style="display: none;">
+    <div class="container">
+      <!-- Tu contenido de invitación aquí (el mismo de antes) -->
+      <div class="header-talavera">
+        <h1>Danely & Christian</h1>
+        <p class="subtitle">02 de Agosto del 2026</p>
+        <div class="monogram">DC</div>
+      </div>
+
+      <img src="images/principal.jpg" class="main-photo" alt="Danely y Christian">
+
+      <div class="section">
+        <p class="romantic-text">"En conjunto de nuestros seres queridos deseamos celebrar el amor que nos une, la familia que hemos elegido ser y el compromiso de seguir caminando juntos."</p>
+      </div>
+
+      <div class="section">
+        <h2>Nuestros Padres</h2>
+        <p>Sra. Maria Josefina Munguia Perez<br>
+           Sr. David De la Cruz Gomez<br>
+           Sra. Francisca Garcia Bermudez<br>
+           Sr. Francisco Villalobos Arroyo</p>
+      </div>
+
+      <div class="section">
+        <h2>Mi Bautizo</h2>
+        <h3>Krishna Sofía</h3>
+        <img src="images/bebe.jpg" class="baby-photo" alt="Krishna Sofía">
+        <p>Padrinos: Zaira Jazmín Olivares García y Josue Damir De la Cruz Munguía</p>
+      </div>
+
+      <div class="section">
+        <h2>Faltan</h2>
+        <div class="countdown" id="countdown"></div>
+      </div>
+
+      <div class="section">
+        <h2>Lugares</h2>
+        <div style="font-size: 52px; margin-bottom: 8px;">⛪</div>
+        <p><strong>Bautizo — 12:00 hrs</strong><br>Parroquia Inmaculada Concepción - Sayula, Jalisco</p>
+        <a href="https://www.google.com/maps/place/Parroquia+de+la+Inmaculada+Concepci%C3%B3n/@19.8833066,-103.6030433,17z/" class="btn-talavera" target="_blank">Ver Ubicación Bautizo</a>
+
+        <div style="font-size: 52px; margin: 40px 0 8px;">🏰</div>
+        <p><strong>Boda — 15:00 hrs</strong><br>Salón de Eventos El Dorado - Carretera Sayula Usmajac Km 2</p>
+        <a href="https://www.google.com/maps/place/El+Dorado+Sal%C3%B3n+de+Eventos/@19.8781758,-103.569651,17z/" class="btn-talavera" target="_blank">Ver Ubicación Boda</a>
+      </div>
+
+      <div class="section">
+        <h2>Itinerario</h2>
+        <div class="timeline-item"><span style="font-size: 28px;">⛪</span> Bautizo — 12:00 hrs</div>
+        <div class="timeline-item"><span style="font-size: 28px;">🌸</span> Recepción — 14:30 hrs</div>
+        <div class="timeline-item"><span style="font-size: 28px;">📜</span> Boda Civil — 15:00 hrs</div>
+        <div class="timeline-item"><span style="font-size: 28px;">💒</span> Ceremonia Espiritual — 15:30 hrs</div>
+        <div class="timeline-item"><span style="font-size: 28px;">🍽️</span> Comida — 16:30 hrs</div>
+        <div class="timeline-item"><span style="font-size: 28px;">💃</span> Vals y brindis — 17:30 hrs</div>
+        <div class="timeline-item"><span style="font-size: 28px;">🎶</span> Apertura de baile — 18:00 hrs</div>
+      </div>
+
+      <div class="section">
+        <h2>Sugerencia de Regalo</h2>
+        <p>Nuestra mayor alegría es compartir este día con ustedes.<br><br>
+        <strong>BBVA • Narda Danely De la Cruz</strong><br>
+        CLABE: 012 386 01510341650 2<br>
+        Tarjeta: 4152 3142 0816 0252</p>
+      </div>
+
+      <div class="section" style="border-bottom: none;">
+        <h2>Confirma tu asistencia</h2>
+        <p style="margin-bottom: 25px;">Tu presencia es el mejor regalo</p>
+        <button onclick="celebrateAndOpenForm()" class="btn-talavera">
+          Confirmar Asistencia
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const envelope = document.getElementById('envelope');
+    const invitation = document.getElementById('invitation');
+
+    envelope.addEventListener('click', function() {
+      envelope.classList.add('open');
+      
+      setTimeout(() => {
+        envelope.style.display = 'none';
+        invitation.style.display = 'block';
+        
+        confetti({
+          particleCount: 200,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      }, 1400);
+    });
+  </script>
+</body>
+</html>
